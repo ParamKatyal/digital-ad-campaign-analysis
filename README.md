@@ -1,4 +1,3 @@
-# Digital-ad-campaign-analysis
 # Digital Ad Campaign Performance & Budget Optimisation
 
 **Tools:** Excel · MySQL · Power BI (DAX)  
@@ -6,7 +5,7 @@
 
 An end-to-end analysis of a Facebook ad account: cleaning the data in Excel, answering business questions in SQL, and building an interactive 4-page Power BI dashboard with a what-if budget reallocation scenario.
 
-![Overview](images/page1_overview.png)
+![Overview](Power%20BI/images/page1_overview.png)
 
 ---
 
@@ -50,7 +49,7 @@ Moving **50% of the low-tier budget** to high-performing segments would raise pu
 - **Flagged 71 view-through rows** (purchases with 0 clicks) instead of deleting them
 
 ### 2. Business insights – MySQL
-`Insights_P2.sql` answers 18 business questions in three parts:
+`SQL/Insights_P2.sql` answers 18 business questions in three parts:
 - **Part A – Basic insights:** overall KPIs, campaign, age, gender and age × gender performance, conversion funnel
 - **Part B – Where the business is losing money, and why:** click cost vs conversion, zero-purchase spend, worst interests, enquiry drop-off, view-through impact
 - **Part C – Growth and prediction:** new vs core interests, best interests, segment tiering (High / Mid / Low), budget reallocation scenario
@@ -67,8 +66,8 @@ Techniques: aggregations with `NULLIF` for safe division, `CASE`, subqueries for
 
 Built with 30+ DAX measures (CTR, CPC, CVR, CPA, share of total, waste, projection), calculated columns for segment CPA and tier, a numeric what-if parameter and synced slicers.
 
-![Audience](images/page2_audience.png)
-![Budget Optimisation](images/page3_budget.png)
+![Audience](Power%20BI/images/page2_audience.png)
+![Budget Optimisation](Power%20BI/images/page3_budget.png)
 
 ---
 
@@ -88,14 +87,23 @@ All ratios are calculated from totals (sum first, then divide), never by averagi
 
 ## Repository files
 
-| File | Description |
-|---|---|
-| `ad_campaign_raw.csv` | Original data (1,143 rows, 11 columns) |
-| `Ad_campaign_clean.csv` | Cleaned data with helper columns (14 columns) |
-| `Insights_P2.sql` | MySQL analysis – 18 business questions |
-| `Ad_Campaign.pbix` | Power BI dashboard (open with Power BI Desktop) |
-| `Ad_Campaign.pdf` | PDF export of the dashboard |
-| `images/` | Dashboard screenshots |
+```
+digital-ad-campaign-analysis/
+├── README.md
+├── CASE_STUDY.md                    Full write-up: problem, approach, findings, recommendations
+├── Excel/
+│   ├── ad_campaign_raw.csv          Original data (1,143 rows, 11 columns)
+│   ├── ad_campaign_cleaning.xlsx    Cleaning workbook (live formulas + quality checks)
+│   └── Ad_campaign_clean.csv        Cleaned data with helper columns (14 columns)
+├── SQL/
+│   └── Insights_P2.sql              MySQL analysis – 18 business questions
+└── Power BI/
+    ├── Ad_Campaign.pbix             Power BI dashboard (open with Power BI Desktop)
+    ├── Ad_Campaign.pdf              PDF export of the dashboard
+    └── images/                      Dashboard screenshots
+```
+
+For the full story behind the numbers, see **[CASE_STUDY.md](CASE_STUDY.md)**.
 
 ---
 
